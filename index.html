@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeffrey Spetter — Product Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --border: #e5e7eb;
+            --radius: 12px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(249, 250, 251, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+
+        .nav-name {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 100px 0 80px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            margin-bottom: 24px;
+        }
+
+        .hero-bio {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.75;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-dark {
+            background: var(--text-primary);
+            color: #fff;
+        }
+        .btn-dark:hover { background: #1f2937; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover {
+            background: var(--surface);
+            border-color: #9ca3af;
+        }
+
+        /* ── Sections ── */
+        section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin-bottom: 40px;
+        }
+
+        /* ── Case Studies ── */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .case-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.18s;
+        }
+
+        .case-card:hover {
+            border-color: #9ca3af;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+        }
+
+        .case-card.placeholder {
+            opacity: 0.45;
+            pointer-events: none;
+            border-style: dashed;
+        }
+
+        .case-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 3px 8px;
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        .case-tag.coming-soon {
+            color: var(--text-secondary);
+            background: #f3f4f6;
+        }
+
+        .case-title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.35;
+        }
+
+        .case-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .case-arrow {
+            font-size: 17px;
+            color: var(--text-secondary);
+            align-self: flex-end;
+            margin-top: 4px;
+        }
+
+        /* ── Blog ── */
+        .blog-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .blog-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .blog-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ── SVG icon helper ── */
+        .icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .hero { padding: 72px 0 56px; }
+            section { padding: 60px 0; }
+            .blog-card { flex-direction: column; align-items: flex-start; }
+            .nav-links { gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="container">
+            <a href="#" class="nav-name">Jeffrey Spetter</a>
+            <ul class="nav-links">
+                <li><a href="#cases">Work</a></li>
+                <li><a href="#blog">Writing</a></li>
+                <li><a href="https://github.com/stripes1645" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+        <div class="container">
+            <p class="eyebrow">Product Leader &amp; AI Practitioner</p>
+            <h1>Jeffrey Spetter</h1>
+            <p class="hero-bio">
+                Global product leader with Fortune 100 experience, a successful startup exit, and 11 years delivering technology that drives real business outcomes — including applied artificial intelligence.
+            </p>
+            <div class="hero-actions">
+                <a href="https://github.com/stripes1645" class="btn btn-dark" target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    GitHub
+                </a>
+                <a href="#cases" class="btn btn-ghost">View Case Studies</a>
+                <a href="#blog" class="btn btn-ghost">Read Writing</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="cases">
+        <div class="container">
+            <p class="section-label">Work</p>
+            <h2 class="section-title">Business Cases</h2>
+            <p class="section-desc">Strategic and technical work across product, AI, and business transformation.</p>
+
+            <div class="cases-grid">
+
+                <!--
+                    TO ADD A CASE STUDY:
+                    Copy one <a class="case-card"> block, fill in the href, title, and description.
+                    Remove the "placeholder" class and "coming-soon" tag class when it's live.
+                -->
+
+                <!-- Case 1: fill in your Google Slides URL and details -->
+                <a href="YOUR_GOOGLE_SLIDES_URL" class="case-card" target="_blank" rel="noopener">
+                    <span class="case-tag">Case Study</span>
+                    <p class="case-title">Case Study Title</p>
+                    <p class="case-desc">Brief description of the business problem, approach, and outcome.</p>
+                    <span class="case-arrow">→</span>
+                </a>
+
+                <!-- Placeholders — remove as you add real cases -->
+                <a href="#" class="case-card placeholder">
+                    <span class="case-tag coming-soon">Coming Soon</span>
+                    <p class="case-title">Case Study</p>
+                    <p class="case-desc">More case studies in progress.</p>
+                    <span class="case-arrow">→</span>
+                </a>
+
+                <a href="#" class="case-card placeholder">
+                    <span class="case-tag coming-soon">Coming Soon</span>
+                    <p class="case-title">Case Study</p>
+                    <p class="case-desc">More case studies in progress.</p>
+                    <span class="case-arrow">→</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog">
+        <div class="container">
+            <p class="section-label">Writing</p>
+            <h2 class="section-title">From the Blog</h2>
+            <p class="section-desc">Perspectives on product leadership, AI in practice, and building technology that works.</p>
+
+            <div class="blog-card">
+                <div>
+                    <h3>Read on Medium</h3>
+                    <p>Essays on product strategy, applied AI, and the lessons that only come from shipping real things.</p>
+                </div>
+                <a href="https://medium.com/@jeffreyspetter" class="btn btn-dark" target="_blank" rel="noopener">
+                    Read on Medium
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <span class="footer-name">Jeffrey Spetter</span>
+            <span class="footer-copy">© 2026</span>
+        </div>
+    </footer>
+
+</body>
+</html>
