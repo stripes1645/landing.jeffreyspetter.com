@@ -307,12 +307,113 @@
             flex-shrink: 0;
         }
 
+        /* ── Password Modal ── */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-modal.active {
+            display: flex;
+        }
+
+        .password-modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .password-modal h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .password-modal p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .password-modal input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+
+        .password-modal input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .password-modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-modal button {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .password-modal .btn-submit {
+            background: var(--accent);
+            color: white;
+        }
+
+        .password-modal .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .password-modal .btn-cancel {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .password-modal .btn-cancel:hover {
+            background: #d1d5db;
+        }
+
+        .password-error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .password-error.show {
+            display: block;
+        }
+
         /* ── Responsive ── */
         @media (max-width: 600px) {
             .hero { padding: 72px 0 56px; }
             section { padding: 60px 0; }
             .blog-card { flex-direction: column; align-items: flex-start; }
             .nav-links { gap: 18px; }
+            .password-modal-content { padding: 32px; margin: 20px; }
         }
     </style>
 </head>
@@ -366,19 +467,19 @@
                     Remove the "placeholder" class and "coming-soon" tag class when it's live.
                 -->
 
-                <!-- Case 1: fill in your Google Slides URL and details -->
-                <a href="YOUR_GOOGLE_SLIDES_URL" class="case-card" target="_blank" rel="noopener">
+                <!-- Case 1: Shift Leadership -->
+                <a href="https://docs.google.com/presentation/d/1om_QLOMAnePYL2biM7WOLJN_H3Qx7c3npaWZqd1jeeg/edit?usp=sharing" class="case-card" onclick="openPasswordModal(this.href)">
                     <span class="case-tag">Case Study</span>
-                    <p class="case-title">Case Study Title</p>
-                    <p class="case-desc">Brief description of the business problem, approach, and outcome.</p>
+                    <p class="case-title">Shift Leadership</p>
+                    <p class="case-desc">Empowering Shift Leaders with actionable insights that enable more effective decisions and stronger restaurant performance.</p>
                     <span class="case-arrow">→</span>
                 </a>
 
-                <!-- Placeholders — remove as you add real cases -->
-                <a href="#" class="case-card placeholder">
-                    <span class="case-tag coming-soon">Coming Soon</span>
-                    <p class="case-title">Case Study</p>
-                    <p class="case-desc">More case studies in progress.</p>
+                <!-- Case 2: Drug Management Program -->
+                <a href="https://docs.google.com/presentation/d/1xbBacmhegtIdk-l-YU5HJRHN2T7Kj4MpMavugFUnC1I/edit?usp=sharing" class="case-card" onclick="openPasswordModal(this.href)">
+                    <span class="case-tag">Case Study</span>
+                    <p class="case-title">Drug Management Program</p>
+                    <p class="case-desc">The next generation of Drug Management Program automation, driving clinical safety and operational efficiency for Medicare populations.</p>
                     <span class="case-arrow">→</span>
                 </a>
 
@@ -424,6 +525,63 @@
             <span class="footer-copy">© 2026</span>
         </div>
     </footer>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+        <div class="password-modal-content">
+            <h2>Case Study Access</h2>
+            <p>This case study requires a password to view.</p>
+            <div class="password-error" id="passwordError">Incorrect password. Please try again.</div>
+            <input type="password" id="passwordInput" placeholder="Enter password" />
+            <div class="password-modal-buttons">
+                <button class="btn-submit" onclick="checkPassword()">Unlock</button>
+                <button class="btn-cancel" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PASSWORD = 'chicago312';
+        let pendingCaseStudyUrl = '';
+
+        function openPasswordModal(url) {
+            event.preventDefault();
+            pendingCaseStudyUrl = url;
+            document.getElementById('passwordModal').classList.add('active');
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').classList.remove('show');
+            document.getElementById('passwordInput').focus();
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === PASSWORD) {
+                window.open(pendingCaseStudyUrl, '_blank');
+                closePasswordModal();
+            } else {
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('active');
+            pendingCaseStudyUrl = '';
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        document.getElementById('passwordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePasswordModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
